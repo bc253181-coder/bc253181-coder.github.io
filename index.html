@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ethen的工作台 · 代做会动的个人网站</title>
+<meta name="description" content="代做个人网站、作品集、个人品牌站。3D、光标特效、滚动叙事、转场，你在这页看到的效果都能做进你的站。">
+<meta property="og:title" content="ethen的工作台 · 代做会动的个人网站">
+<meta property="og:description" content="你在这页看到的每一个效果，都能做进你的站。">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%2319f0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 全部为 SIL OFL 1.1 开源字体 -->
+<!-- 字体不阻塞页面：Google 打不开时自动用系统字体 -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<!-- Three.js 0.169.0、Lenis 1.3.29 自托管（MIT，许可证在 vendor/ 里），国内也能打开 -->
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<script src="vendor/lenis/lenis.min.js" defer></script>
+</head>
+<body class="is-loading">
+<script>/* 手机模式：窄于 640px 或触屏才降级 */if(matchMedia("(max-width: 640px), (pointer: coarse)").matches)document.documentElement.classList.add("lite")</script>
+<script>/* 兜底：脚本或 CDN 失败时 8 秒后撤掉开场遮罩 */setTimeout(function(){if(!window.__xz){document.body.classList.remove("is-loading");var l=document.querySelector(".loader");l&&l.remove()}},8000)</script>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 0 · 开场：像素拼字标 + 计数 -->
+<div class="loader" aria-hidden="true">
+  <canvas class="loader__px"></canvas>
+  <div class="loader__count"><span>000</span></div>
+  <div class="loader__tag">LOADING · ETHEN的工作台</div>
+</div>
+
+<!-- 自定义光标 -->
+<div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+<!-- 转场幕布 -->
+<div class="wipe" aria-hidden="true"><span>ethen<em>的工作台</em></span></div>
+
+<header class="nav">
+  <a class="nav__mark" href="#top" data-hover data-wipe aria-label="ethen的工作台 回到顶部"><i></i>ethen<span>的工作台</span></a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="#you" data-hover data-wipe>主角是你</a>
+    <a href="#works" data-hover data-wipe>样站转盘</a>
+    <a href="#warp" data-hover data-wipe>穿越</a>
+    <a href="#contact" data-hover data-wipe>方案</a>
+  </nav>
+  <div class="nav__hud mono" aria-hidden="true"><span class="hud-fps">60 FPS</span><span class="hud-time">KL 00:00</span></div>
+  <a class="btn btn--sm" href="#contact" data-hover data-wipe>询价</a>
+</header>
+
+<main id="main">
+  <!-- 1 · 首屏：光标推物理 3D 物体 -->
+  <section class="hero" id="top">
+    <canvas class="hero__gl" aria-hidden="true"></canvas>
+    <div class="hero__copy">
+      <h1 class="hero__title">
+        <span class="line"><span class="scramble" data-text="你的个人网站，">你的个人网站，</span></span>
+        <span class="line"><em class="serif">可以这样出场</em></span>
+      </h1>
+      <p class="hero__sub">代做个人网站、作品集、个人品牌站。<br>用鼠标推一推这些方块，点一下会炸开。这页的每个效果，都能做进你的站。</p>
+      <div class="hero__cta">
+        <a class="btn" href="#contact" data-hover data-wipe>WhatsApp 询价</a>
+        <button class="btn btn--ghost wx-copy" type="button" data-hover data-cursor="复制">微信询价</button>
+        <a class="btn btn--ghost" href="#you" data-hover data-wipe>往下玩</a>
+      </div>
+    </div>
+    <div class="hero__foot mono" aria-hidden="true"><span>01 / 05 · 物理 3D</span><span class="hero__hint">推 · 点 · 滚</span></div>
+  </section>
+
+  <!-- 跑马灯：随滚动速度加速、倾斜 -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>WebGL<i class="sq"></i>光标特效<i class="sq"></i>滚动叙事<i class="sq"></i>文字动效<i class="sq"></i>页面转场<i class="sq"></i>3D 转盘<i class="sq"></i></span>
+      <span>WebGL<i class="sq"></i>光标特效<i class="sq"></i>滚动叙事<i class="sq"></i>文字动效<i class="sq"></i>页面转场<i class="sq"></i>3D 转盘<i class="sq"></i></span>
+    </div>
+  </div>
+
+  <!-- 2 · 主角是你：光标擦出第二层 + 滚动画签名 -->
+  <section class="you" id="you">
+    <div class="you__stick">
+      <div class="you__head">
+        <h2 class="scramble" data-text="主角是你">主角是你</h2>
+        <p class="tag mono">02 / 05 · 光标划过，露出另一个你</p>
+      </div>
+      <canvas class="you__canvas" role="img" aria-label="你的名字，光标划过处露出霓虹线框层"></canvas>
+      <svg class="you__sig" viewBox="0 0 800 220" aria-hidden="true">
+        <defs><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <text class="sig-text" filter="url(#glow)" x="400" y="150" text-anchor="middle">Your Name</text>
+        <path class="sig-path sig-path--2" filter="url(#glow)" d="M60,192 C260,178 520,182 760,170"/>
+      </svg>
+      <label class="you__name"><span class="mono">打你的名字试试</span><input type="text" maxlength="10" placeholder="你的名字" autocomplete="off" spellcheck="false"></label>
+    </div>
+  </section>
+
+  <!-- 3 · 样站转盘：滚动转动 3D 卡片环 -->
+  <section class="works" id="works">
+    <div class="works__stick">
+      <div class="works__head">
+        <h2 class="scramble" data-text="八种人，八种出场">八种人，八种出场</h2>
+        <p class="tag mono">03 / 05 · 往下滚转盘，点一张看大图</p>
+      </div>
+      <div class="ring-stage">
+        <div class="ring">
+          <article class="card c1" data-name="摄影师作品集" data-hover data-cursor="点开" role="button" tabindex="0" aria-label="打开样站：摄影师作品集"><div class="mini m1" aria-hidden="true">
+            <div class="mn"><b class="m1-logo">Lens</b><span>作品</span><span>关于</span><span>约拍</span></div>
+            <p class="m1-k">PORTRAIT · STREET · TRAVEL</p>
+            <h3 class="m1-h">光落下来<br>的<em>那一秒</em></h3>
+            <div class="m1-grid"><span class="ph p1"></span><span class="ph p2"></span><span class="ph p3"></span><span class="ph p4"></span><span class="m1-vf"></span></div>
+            <div class="m1-foot"><span>N°024 — 雨后老街</span><span class="mbtn">约拍档期 →</span></div>
+          </div></article>
+          <article class="card c2" data-name="占卜师个人站" data-hover data-cursor="点开" role="button" tabindex="0" aria-label="打开样站：占卜师个人站"><div class="mini m2" aria-hidden="true">
+            <div class="m2-stars"></div>
+            <div class="mn"><b>月下塔罗</b><span>牌意</span><span>预约</span><span>关于</span></div>
+            <p class="m2-k">今晚抽一张 · Tonight's card</p>
+            <div class="m2-card"><div class="m2-in"><div class="m2-back"><i></i></div><div class="m2-face"><small>XVIII</small><span class="m2-moon"></span><b>月 亮</b></div></div></div>
+            <div class="m2-phase"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="m2-foot"><span class="mbtn">预约一次解读 →</span><span>线上 · 45 分钟</span></div>
+          </div></article>
+          <article class="card c3" data-name="设计师作品集" data-hover data-cursor="点开" role="button" tabindex="0" aria-label="打开样站：设计师作品集"><div class="mini m3" aria-hidden="true">
+            <div class="mn"><b>Studio/</b><span>Work</span><span>Index</span><span>Info</span></div>
+            <h3 class="m3-h">Make<br>it loud.</h3>
+            <div class="m3-band"><div><span>BRANDING ✶ EDITORIAL ✶ MOTION ✶ TYPE ✶ </span><span>BRANDING ✶ EDITORIAL ✶ MOTION ✶ TYPE ✶ </span></div></div>
+            <ol class="m3-list"><li><i>01</i>夜市品牌重塑<em>2026</em></li><li><i>02</i>独立书店年刊<em>2025</em></li><li><i>03</i>音乐节动态视觉<em>2025</em></li><li><i>04</i>咖啡包装系统<em>2024</em></li></ol>
+          </div></article>
+          <article class="card c4" data-name="音乐人主页" data-hover data-cursor="点开" role="button" tabindex="0" aria-label="打开样站：音乐人主页"><div class="mini m4" aria-hidden="true">
+            <div class="mn"><b>NOVA</b><span>音乐</span><span>巡演</span><span>周边</span></div>
+            <p class="m4-k">NEW ALBUM · 120 BPM</p>
+            <h3 class="m4-h">《夜航》</h3>
+            <div class="m4-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="m4-player"><span class="m4-play"></span><div class="m4-bar"><i></i></div><span>1:42 / 3:58</span></div>
+            <ol class="m4-tracks"><li><i>01</i>夜航<em>3:58</em></li><li><i>02</i>霓虹以南<em>4:12</em></li><li><i>03</i>凌晨两点的高架<em>3:31</em></li></ol>
+          </div></article>
+          <article class="card c5" data-name="健身教练" data-hover data-cursor="点开" role="button" tabindex="0" aria-label="打开样站：健身教练"><div class="mini m5" aria-hidden="true">
+            <div class="mn"><b>STRONG.</b><span>课程</span><span>学员</span><span>体测</span></div>
+            <h3 class="m5-h">12 周，<br>换个身体</h3>
+            <div class="m5-row"><div class="m5-stat"><b>-8.4<small>kg</small></b><span>学员平均</span></div><div class="m5-hr"><span class="m5-heart">♥</span><b>128</b><small>BPM</small></div></div>
+            <div class="m5-bars"><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:62%"></i><i style="--h:96%"></i><i style="--h:40%"></i></div>
+            <div class="m5-days"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <span class="mbtn m5-btn">免费体测 →</span>
+          </div></article>
+          <article class="card c6" data-name="独立店主" data-hover data-cursor="点开" role="button" tabindex="0" aria-label="打开样站：独立店主"><div class="mini m6" aria-hidden="true">
+            <div class="mn"><b>咖啡 &amp; 我</b><span>菜单</span><span>豆子</span><span>到店</span></div>
+            <div class="m6-hero">
+              <svg class="m6-cup" viewBox="0 0 200 220"><path class="m6-steam s1" d="M70 70c-14-18 14-26 0-46"/><path class="m6-steam s2" d="M100 74c-14-18 14-26 0-50"/><path class="m6-steam s3" d="M130 70c-14-18 14-26 0-46"/><path class="m6-body" d="M36 96h128v52a54 54 0 0 1-54 54h-20a54 54 0 0 1-54-54z"/><path class="m6-handle" d="M164 112h10a22 22 0 0 1 0 44h-14"/><ellipse class="m6-top" cx="100" cy="96" rx="64" ry="10"/></svg>
+              <h3 class="m6-h">慢一点，<br>喝杯好的</h3>
+            </div>
+            <p class="m6-k">今日手冲 · TODAY</p>
+            <ul class="m6-menu"><li>埃塞 · 耶加雪菲<i></i><em>RM 16</em></li><li>哥伦比亚 · 花魁<i></i><em>RM 18</em></li><li>本店拼配 · 黑糖<i></i><em>RM 12</em></li><li>冰滴 · 季节限定<i></i><em>RM 20</em></li></ul>
+            <div class="m6-foot"><span>每日 8:00 – 18:00</span><span class="mbtn">订座 →</span></div>
+          </div></article>
+          <article class="card c7" data-name="程序员简历站" data-hover data-cursor="点开" role="button" tabindex="0" aria-label="打开样站：程序员简历站"><div class="mini m7" aria-hidden="true">
+            <div class="mn"><b>~/lin.dev</b><span>projects</span><span>blog</span><span>cv.pdf</span></div>
+            <div class="m7-term">
+              <div class="m7-dots"><i></i><i></i><i></i></div>
+              <p class="m7-cmd"><span>$ npm run hire-me</span></p>
+              <p class="m7-out o1">✓ 5 年前端 · React / Three.js</p>
+              <p class="m7-out o2">✓ 开源 star 2.3k</p>
+              <p class="m7-out o3">✓ 可远程 · 可兼职<b class="m7-caret"></b></p>
+            </div>
+            <ul class="m7-proj"><li>three-garden<em>★ 1.2k</em></li><li>kl-transit<em>★ 640</em></li><li>hire-me-cli<em>★ 402</em></li></ul>
+            <p class="m7-k">// 过去一年的提交</p>
+            <div class="m7-graph"></div>
+          </div></article>
+          <article class="card c8" data-name="插画师画册" data-hover data-cursor="点开" role="button" tabindex="0" aria-label="打开样站：插画师画册"><div class="mini m8" aria-hidden="true">
+            <div class="mn"><b>Ink.</b><span>画册</span><span>商稿</span><span>周边</span></div>
+            <span class="m8-blob"></span>
+            <h3 class="m8-h">画画<br>的人</h3>
+            <svg class="m8-draw" viewBox="0 0 300 160"><path d="M10 120c30-80 60-90 80-40s40 60 70 10 50-70 80-30 30 50 50 20"/><circle cx="208" cy="44" r="14"/></svg>
+            <div class="m8-thumbs"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div>
+            <div class="m8-foot"><span>商稿开放中 · 3 月档期</span><span class="mbtn">看画册 →</span></div>
+          </div></article>
+        </div>
+      </div>
+      <p class="works__now mono" aria-live="polite"><span class="works__idx">01 / 08</span><span class="works__name">摄影师作品集</span></p>
+    </div>
+  </section>
+
+  <!-- 4 · 穿越：滚动推动镜头穿过粒子隧道 -->
+  <section class="warp" id="warp">
+    <div class="warp__stick">
+      <canvas class="warp__gl" aria-hidden="true"></canvas>
+      <p class="tag mono warp__eye">04 / 05 · 滚得越快，飞得越快</p>
+      <div class="warp__words">
+        <h2 class="warp__w">滚动</h2>
+        <p class="warp__w">就是</p>
+        <p class="warp__w warp__w--big serif">穿越</p>
+      </div>
+      <div class="warp__speed mono" aria-hidden="true"><span class="warp__v">0</span> km/s</div>
+    </div>
+  </section>
+
+  <!-- 5 · 价目 + 可拖甩的挂绳名片 -->
+  <section class="contact" id="contact">
+    <div class="contact__grid">
+      <div class="contact__copy">
+        <h2 class="scramble" data-text="挑一个，开工">挑一个，开工</h2>
+        <p class="tag mono">05 / 05 · 选好方案，WhatsApp 或微信直接聊</p>
+        <p class="deal"><b>定金 200 元人民币</b> 开工<span>·</span>总价按需求商定</p>
+        <ul class="plans">
+          <li class="plan" data-hover data-cursor="选它" role="button" tabindex="0" aria-pressed="false"><span class="plan__no mono">A</span><div><h3>单页炫技站</h3><p>一页讲清你是谁，首屏一个招牌特效。</p></div><span class="plan__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></li>
+          <li class="plan" data-hover data-cursor="选它" role="button" tabindex="0" aria-pressed="false"><span class="plan__no mono">B</span><div><h3>作品集站</h3><p>作品转盘、详情页转场、光标特效全套。</p></div><span class="plan__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></li>
+          <li class="plan" data-hover data-cursor="选它" role="button" tabindex="0" aria-pressed="false"><span class="plan__no mono">C</span><div><h3>全站定制</h3><p>3D 场景、滚动叙事、你想得到的都谈。</p></div><span class="plan__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></li>
+        </ul>
+        <!-- WhatsApp 号码在 main.js 顶部 WHATSAPP 常量里填 -->
+        <div class="contact__ctas">
+          <a class="btn btn--big wa-cta" href="#contact" data-hover>WhatsApp 发需求</a>
+          <button class="btn btn--big btn--ghost wx-copy" type="button" data-hover data-cursor="复制">微信 Pianzibudehaosi_1A</button>
+        </div>
+      </div>
+      <div class="lanyard" role="img" aria-label="可拖动的 ethen的工作台 工作证名片">
+        <canvas class="lanyard__rope" aria-hidden="true"></canvas>
+        <div class="pass" data-hover data-cursor="拖我">
+          <div class="pass__hole"></div>
+          <p class="mono pass__top">ALL ACCESS · 2026</p>
+          <p class="pass__brand">ethen<span>的工作台</span></p>
+          <p class="pass__line serif">Your site, but louder.</p>
+          <div class="pass__bar"></div>
+          <p class="mono pass__foot">拖我 · 甩我</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>© 2026 ethen的工作台</span>
+  <span>字体：Space Grotesk、Instrument Serif、JetBrains Mono、思源黑体、思源宋体（SIL OFL）</span>
+</footer>
+
+<div class="peek" role="dialog" aria-modal="true" aria-label="样站预览" hidden>
+  <div class="peek__shade"></div>
+  <div class="peek__box">
+    <div class="peek__frame"><div class="peek__chrome" aria-hidden="true"><i></i><i></i><i></i><span class="peek__url">你的名字<b>.com</b></span></div><div class="peek__page"></div></div>
+    <div class="peek__bar"><span class="peek__name mono"></span><a class="btn peek__wa" href="#contact" target="_blank" rel="noopener" data-hover>我要这种 →</a><button class="btn btn--ghost peek__x" type="button" data-hover data-cursor="关闭">关闭</button></div>
+  </div>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
